@@ -1,65 +1,65 @@
-<section class="relative min-h-screen w-full flex flex-col justify-between p-5 
-                md:p-8 bg-cover bg-center bg-no-repeat overflow-hidden select-none">
+<section 
+  class="relative min-h-screen w-full flex flex-col justify-between p-5 md:p-8 bg-cover bg-center bg-no-repeat overflow-hidden select-none"
+  style="background-image: linear-gradient(to bottom, rgba(14, 12, 19, 0.22), rgba(14, 12, 19, 0.42)), url('/images/cherry-bg.png');">
 
-    <!-- VÍDEO DE FUNDO (sem /public no caminho e sem o '>' extra) -->
-    <video #bgVideo 
-        src="/images/cherry-bg.mp4"
-        poster="/images/cherry-bg.png"
-        muted
-        playsinline
-        (timeupdate)="onTimeUpdate()"
-        class="absolute inset-0 w-full h-full object-cover z-0 pointer-events-none">
-    </video>
+    <!-- HEADER -->
+    <header class="w-full flex justify-between items-center z-10 tracking-wide 
+                text-sm md:text-base font-mc text-white/95 mc-text-shadow-soft">
 
-    <!-- CAMADA DE CONTRASTE -->
-    <div
-        class="absolute inset-0 z-0 pointer-events-none"
-        style="background: linear-gradient(to bottom, rgba(14, 12, 19, 0.25), rgba(14, 12, 19, 0.45));">
-    </div>
-
-    <!-- BARRA SUPERIOR (cantos) -->
-    <header class="w-full flex justify-between items-center 
-                    text-xs md:text-sm font-mc tracking-wider text-white/95 mc-text-shadow-sm z-10">
-
-        <!-- Esquerda -->
+        <!-- Esquerda (header) -->
         <div class="flex items-center gap-2">
-            <svg
-                class="w-4 h-4 text-pink-300 shrink-0"
-                viewBox="0 0 16 16"
-                fill="currentColor">
+
+            <svg class="w-4 h-4 text-[#f49ac2] shrink-0" viewBox="0 0 16 16" fill="currentColor">
                 <path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4V2zm1 5v2h2V7H7z"/>
             </svg>
-            <span>GABRIELLY BUBLITZ</span>
+
+            <span class="tracking-wider text-xs md:text-sm"> Gabrielly Bublitz </span>
+
         </div>
 
-        <!-- Direita -->
+        <!-- Direita (header) -->
         <div class="flex items-center gap-2">
-            <span class="text-pink-200">✦</span>
-            <span class="hidden sm:inline">Um mundo em construção</span>
+
+            <svg class="w-4 h-4 text-white/95 shrink-0" viewBox="0 0 24 24" fill="none" 
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                <path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/>
+                <path d="M20 3v4"/><path d="M22 5h-4"/>
+            </svg>
+            
+            <span class="hidden sm:inline text-sm md:text-base"> Um mundo em construção </span>
+
         </div>
     </header>
 
-    <!-- CONTEÚDO CENTRAL (empilhado na vertical com flex-col) -->
+    <!-- CONTEÚDO CENTRAL -->
     <div class="flex flex-col items-center justify-center my-auto z-10 px-2">
 
-        <!-- Título -->
+        <!-- Bloco do Título 3D -->
         <div class="relative flex flex-col items-center">
-            <h1 class="font-mc-title text-3xl sm:text-5xl md:text-6xl lg:text-7xl text-[#f49ac2] 
-                        tracking-wider mc-text-shadow text-center">
+
+            <h1 class="font-mc-title font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[5rem] leading-none 
+                    tracking-[0.06em] scale-y-[1.28] mc-title-3d text-center">
                 PORTFOLIO
             </h1>
 
-            <span class="font-mc text-white text-xs sm:text-sm md:text-base 
-                        tracking-[0.25em] mt-2 md:mt-3 mc-text-shadow-sm">
+            <span class="font-mc-edition font-bold text-white text-[11px] sm:text-xs md:text-sm 
+                    tracking-[0.22em] mt-5 md:mt-6 mc-edition-shadow uppercase">
                 JAVA EDITION
             </span>
 
-            <!-- Splash text inclinado -->
-            <p class="font-mc text-[#fbcfe8] text-xs sm:text-sm md:text-base mc-text-shadow-sm 
-                        animate-mc-splash mt-3 md:mt-0 md:absolute md:-right-28 md:-bottom-4 whitespace-nowrap">
+            <!-- Splash text -->
+            <p class="font-mc text-[#fbcfe8] text-sm sm:text-base md:text-lg mc-text-shadow-soft 
+                    animate-mc-splash mt-3 md:mt-0 md:absolute md:-right-24 md:-bottom-3 whitespace-nowrap">
                 Feito de curiosidade!
             </p>
         </div>
+
+        <!-- Subtítulo -->
+        <p class="text-center font-mc text-white/95 text-sm sm:text-base md:text-lg mc-text-shadow-soft
+                mt-6 md:mt-8 mb-6 md:mb-7">
+            Um bloco de cada vez...
+        </p>
 
         <!-- Menu de Botões -->
         <nav class="w-full max-w-85 sm:max-w-110 flex flex-col gap-3">
@@ -68,15 +68,13 @@
             <button
                 (click)="scrollTo('boas-vindas')"
                 class="mc-btn w-full h-11 md:h-12 px-4 flex items-center relative cursor-pointer group">
-
-                <svg class="w-4 h-4 text-pink-300 group-hover:scale-110 transition-transform" 
-                    viewBox="0 0 16 16" 
-                    fill="currentColor">
+                <svg class="w-4 h-4 text-[#f49ac2] group-hover:scale-110 transition-transform shrink-0" 
+                    viewBox="0 0 16 16" fill="currentColor">
 
                     <path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4V2zm1 5v2h2V7H7z"/>
                 </svg>
-
-                <span class="font-mc text-white text-sm md:text-base mx-auto pr-4 mc-text-shadow-sm">
+                
+                <span class="font-mc text-white text-base md:text-lg mx-auto pr-4 mc-text-shadow-soft">
                     Boas Vindas
                 </span>
             </button>
@@ -85,16 +83,16 @@
             <button
                 (click)="scrollTo('sobre')"
                 class="mc-btn w-full h-11 md:h-12 px-4 flex items-center relative cursor-pointer group">
-                
-                <svg class="w-4 h-4 text-pink-200/80 group-hover:text-pink-300 transition-colors" 
-                    viewBox="0 0 24 24" 
-                    fill="none" 
-                    stroke="currentColor" stroke-width="2">
 
-                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                <svg class="w-4 h-4 text-[#f49ac2] group-hover:scale-110 transition-transform shrink-0" 
+                    viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
                 </svg>
 
-                <span class="font-mc text-white text-sm md:text-base mx-auto pr-4 mc-text-shadow-sm">
+                <span class="font-mc text-white text-base md:text-lg mx-auto pr-4 mc-text-shadow-soft">
                     Sobre
                 </span>
             </button>
@@ -104,31 +102,38 @@
                 (click)="scrollTo('conhecimentos')" 
                 class="mc-btn w-full h-11 md:h-12 px-4 flex items-center relative cursor-pointer group">
 
-                <svg class="w-4 h-4 text-pink-200/80 group-hover:text-pink-300 transition-colors" 
-                    viewBox="0 0 24 24" 
-                    fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
+                <svg class="w-4 h-4 text-[#f49ac2] group-hover:scale-110 transition-transform shrink-0" 
+                    viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                    <line x1="14.5" y1="4" x2="9.5" y2="20"/>
                 </svg>
 
-                <span class="font-mc text-white text-sm md:text-base mx-auto pr-4 mc-text-shadow-sm">
+                <span class="font-mc text-white text-base md:text-lg mx-auto pr-4 mc-text-shadow-soft">
                     Conhecimentos
                 </span>
             </button>
 
+            <!-- Linha dupla: Projetos e Contatos -->
             <div class="grid grid-cols-2 gap-3">
 
                 <!-- 4. Projetos -->
-                <button (click)="scrollTo('projetos')" class="mc-btn w-full h-11 md:h-12 px-3 sm:px-4 flex items-center cursor-pointer group">
-                    
-                    <svg class="w-4 h-4 text-pink-200/80 group-hover:text-pink-300 transition-colors shrink-0" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        stroke="currentColor" stroke-width="2">
+                <button 
+                    (click)="scrollTo('projetos')" 
+                    class="mc-btn w-full h-11 md:h-12 px-3 sm:px-4 flex items-center cursor-pointer group">
 
-                        <polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>
+                    <svg class="w-4 h-4 text-[#f49ac2] group-hover:scale-110 transition-transform shrink-0" 
+                        viewBox="0 0 24 24" fill="none" 
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                        <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                        <polyline points="2 17 12 22 22 17"/>
+                        <polyline points="2 12 12 17 22 12"/>
                     </svg>
 
-                    <span class="font-mc text-white text-xs sm:text-sm md:text-base mx-auto pr-2 mc-text-shadow-sm">
+                    <span class="font-mc text-white text-sm sm:text-base md:text-lg mx-auto pr-2 mc-text-shadow-soft">
                         Projetos
                     </span>
                 </button>
@@ -138,14 +143,15 @@
                     (click)="scrollTo('contatos')" 
                     class="mc-btn w-full h-11 md:h-12 px-3 sm:px-4 flex items-center cursor-pointer group">
                     
-                    <svg class="w-4 h-4 text-pink-200/80 group-hover:text-pink-300 transition-colors shrink-0" 
-                        viewBox="0 0 24 24" 
-                        fill="none" 
-                        stroke="currentColor" stroke-width="2">
-                        <rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                    <svg class="w-4 h-4 text-[#f49ac2] group-hover:scale-110 transition-transform shrink-0" 
+                        viewBox="0 0 24 24" fill="none" 
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                        <rect width="20" height="16" x="2" y="4" rx="2"/>
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
                     </svg>
 
-                    <span class="font-mc text-white text-xs sm:text-sm md:text-base mx-auto pr-2 mc-text-shadow-sm">
+                    <span class="font-mc text-white text-sm sm:text-base md:text-lg mx-auto pr-2 mc-text-shadow-soft">
                         Contatos
                     </span>
                 </button>
@@ -154,17 +160,28 @@
         </nav>
     </div>
 
-    <!-- BARRA INFERIOR -->
-    <footer class="w-full flex justify-between items-center text-xs font-sans text-white/90 mc-text-shadow-sm z-10">
-        
-        <span> Gabriely Francini Bublitz </span>
-        <span class="hidden sm:inline"> Criado com carinho ♡ </span>
+    <!-- FOOTER -->
+    <footer class="w-full grid grid-cols-2 sm:grid-cols-3 z-10 items-center 
+            text-xs md:text-sm font-mc text-white/95 mc-text-shadow-soft">
 
+        <!-- Esquerda -->
+        <span class="justify-self-start"> Gabrielly Francini Bublitz </span>
+
+        <!-- Centro -->
         <button 
             (click)="scrollTo('boas-vindas')" 
-            class="sm:hidden text-white/90 animate-bounce p-1" aria-label="Rolar para baixo">
-            ↓
+            class="justify-self-end sm:justify-self-center text-white/90 hover:text-[#f49ac2] transition-colors animate-bounce cursor-pointer p-1" 
+            aria-label="Rolar para baixo">
+            
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" 
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                <path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>
+            </svg>
         </button>
+
+        <!-- Direita -->
+        <span class="hidden sm:inline justify-self-end"> Criado com carinho ♡ </span>
     </footer>
 
 </section>

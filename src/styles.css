@@ -1,55 +1,84 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+/* Opcional: basta salvar o arquivo MinecraftTen.ttf em public/fonts/ para ativar automaticamente */
+@font-face {
+  font-family: 'MinecraftTen';
+  src: url('/fonts/MinecraftTen.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 .font-mc-title {
-    font-family: 'Press Start 2P', monospace;
+  font-family: 'MinecraftTen', 'Silkscreen', monospace;
+}
+
+.font-mc-edition {
+  font-family: 'Silkscreen', monospace;
 }
 
 .font-mc {
-    font-family: 'Silkscreen', monospace;
+  font-family: 'Pixelify Sans', sans-serif;
 }
 
-/* Sombra blocada clássica de texto do Minecraft */
-.mc-text-shadow {
-    text-shadow: 3px 3px 0px #2a192e, -1px -1px 0px #1a0f1d;
+.mc-title-3d {
+  background: linear-gradient(180deg, #ffc2e2 0%, #f48ec2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.5px #8c3f6e;
+  filter:
+    drop-shadow(0px 2px 0px #8c3f6e)
+    drop-shadow(0px 4px 0px #66294e)
+    drop-shadow(0px 4px 0px #210918)
+    drop-shadow(0px 10px 8px rgba(0, 0, 0, 0.45));
 }
 
-.mc-text-shadow-sm {
-    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.85);
+/* Sombra blocada do JAVA EDITION */
+.mc-edition-shadow {
+  text-shadow: 2px 2px 0px #1e1326, -1px -1px 0px rgba(30, 19, 38, 0.6);
+  filter:
+    drop-shadow(0px 2px 0px #292828a6);
 }
 
-/* Botão estilo menu do Minecraft com chanfro 3D */
+/* Sombra pixelada suave para textos menores e rodapé */
+.mc-text-shadow-soft {
+  text-shadow: 1px 2px 0px rgba(20, 12, 28, 0.85), 0px 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* Botão estilo Minecraft com degradê vertical fiel à referência */
 .mc-btn {
-    background-color: rgba(54, 43, 62, 0.88);
-    border: 2px solid #140e18;
-    box-shadow: 
-        inset 2px 2px 0px rgba(255, 255, 255, 0.25),
-        inset -2px -3px 0px rgba(15, 10, 20, 0.75);
-    transition: all 0.15s ease;
+  background: linear-gradient(180deg, rgba(88, 72, 96, 0.76) 0%, rgba(52, 41, 61, 0.84) 100%);
+  backdrop-filter: blur(4px);
+  border: 2px solid #24192b;
+  box-shadow:
+    inset 0px 2px 0px rgba(255, 235, 240, 0.32),
+    inset 0px -2px 0px rgba(20, 12, 26, 0.65),
+    0px 4px 12px rgba(0, 0, 0, 0.3);
+  transition: all 0.15s ease;
 }
 
 .mc-btn:hover {
-  background-color: rgba(78, 60, 92, 0.95);
-  border-color: #f472b6; /* Destaque rosa suave no hover */
-  box-shadow: 
-    inset 2px 2px 0px rgba(244, 114, 182, 0.35),
-    inset -2px -3px 0px rgba(15, 10, 20, 0.85);
+  background: linear-gradient(180deg, rgba(112, 90, 120, 0.85) 0%, rgba(68, 52, 80, 0.92) 100%);
+  border-color: #f9a8d0;
+  box-shadow:
+    inset 0px 2px 0px rgba(255, 220, 235, 0.45),
+    inset 0px -2px 0px rgba(20, 12, 26, 0.75),
+    0px 4px 16px rgba(244, 154, 194, 0.25);
 }
 
 .mc-btn:active {
   transform: translateY(2px);
-  box-shadow: inset 2px 2px 0px rgba(15, 10, 20, 0.8);
 }
 
-/* Animação de pulso estilo Splash Text do Minecraft */
 @keyframes mcSplash {
-  0%, 100% { transform: rotate(-12deg) scale(1); }
-  50% { transform: rotate(-12deg) scale(1.06); }
+  0%, 100% { transform: rotate(-10deg) scale(1); }
+  50% { transform: rotate(-10deg) scale(1.05); }
 }
 
 .animate-mc-splash {
-  animation: mcSplash 1.8s ease-in-out infinite;
+  animation: mcSplash 2s ease-in-out infinite;
 }
