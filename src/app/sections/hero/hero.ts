@@ -5,4 +5,15 @@ import { Component } from '@angular/core';
   imports: [],
   templateUrl: './hero.html',
 })
-export class Hero {}
+export class Hero {
+
+  /* Scroll Suave */
+  private scrollTo(sectionId: string): void {
+
+    const element = document.getElementById(sectionId);
+
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth'});
+    }
+  }
+}
