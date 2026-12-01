@@ -8,7 +8,7 @@ import { Component } from '@angular/core';
 export class Hero {
 
   /* Scroll Suave */
-  private scrollTo(sectionId: string): void {
+  scrollTo(sectionId: string): void {
 
     const element = document.getElementById(sectionId);
 
