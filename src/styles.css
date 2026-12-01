@@ -82,3 +82,9 @@ html {
 .animate-mc-splash {
   animation: mcSplash 2s ease-in-out infinite;
 }
+
+/*  */
+
+.font-code {
+  font-family: 'JetBrains Mono', monospace;
+}
