@@ -1,3 +1,55 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+html {
+    scroll-behavior: smooth;
+}
+
+.font-mc-title {
+    font-family: 'Press Start 2P', monospace;
+}
+
+.font-mc {
+    font-family: 'Silkscreen', monospace;
+}
+
+/* Sombra blocada clássica de texto do Minecraft */
+.mc-text-shadow {
+    text-shadow: 3px 3px 0px #2a192e, -1px -1px 0px #1a0f1d;
+}
+
+.mc-text-shadow-sm {
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.85);
+}
+
+/* Botão estilo menu do Minecraft com chanfro 3D */
+.mc-btn {
+    background-color: rgba(54, 43, 62, 0.88);
+    border: 2px solid #140e18;
+    box-shadow: 
+        inset 2px 2px 0px rgba(255, 255, 255, 0.25),
+        inset -2px -3px 0px rgba(15, 10, 20, 0.75);
+    transition: all 0.15s ease;
+}
+
+.mc-btn:hover {
+  background-color: rgba(78, 60, 92, 0.95);
+  border-color: #f472b6; /* Destaque rosa suave no hover */
+  box-shadow: 
+    inset 2px 2px 0px rgba(244, 114, 182, 0.35),
+    inset -2px -3px 0px rgba(15, 10, 20, 0.85);
+}
+
+.mc-btn:active {
+  transform: translateY(2px);
+  box-shadow: inset 2px 2px 0px rgba(15, 10, 20, 0.8);
+}
+
+/* Animação de pulso estilo Splash Text do Minecraft */
+@keyframes mcSplash {
+  0%, 100% { transform: rotate(-12deg) scale(1); }
+  50% { transform: rotate(-12deg) scale(1.06); }
+}
+
+.animate-mc-splash {
+  animation: mcSplash 1.8s ease-in-out infinite;
+}
