@@ -1,1 +1,25 @@
-<p>section-header works!</p>
+<div class="w-full flex items-center gap-4 md:gap-6 mb-12 md:mb-16">
+
+    <!-- Número + Barrinha + Título Pixelado -->
+    <div class="flex items-baseline gap-2.5 shrink-0">
+        <span class="font-code text-xs md:text-sm text-[#f49ac2] flex items-center gap-2">
+            <span>{{ number }}</span>
+            <span class="text-[#f49ac2]">/</span>
+        </span>
+
+        <h2 class="font-mc font-bold text-2xl sm:text-3xl text-white tracking-wide">
+            {{ title }}<span class="text-[#f49ac2]">.</span>
+        </h2>
+    </div>
+
+    <!-- Linha horizontal que preenche o espaço -->
+    <div class="flex-1 h-px bg-white/10"></div>
+
+    <!-- Frase opcional na direita -->
+    @if (subtitle) {
+        <span class="hidden sm:inline font-sans text-xs text-white/40 shrink-0">
+            {{ subtitle }}
+        </span>
+    }
+
+</div>
