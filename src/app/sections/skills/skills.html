@@ -1,1 +1,142 @@
-<p>skills works!</p>
+<section class="relative w-full bg-[#0e0c13] text-white py-12 md:py-20 px-6 md:px-12 overflow-hidden">
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Cabeçalho da Seção -->
+        <app-section-header
+            number="02"
+            title="Conhecimentos"
+        />
+
+        <!-- Sub-barra: Descrição à esquerda + Legenda à direita -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 -mt-6 mb-10 md:mb-12">
+
+            <p class="font-sans text-xs md:text-sm text-white/50">
+                
+            </p>
+
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 bg-[#f49ac2] shrink-0"></span>
+                <span class="font-sans text-[11px] md:text-xs text-white/45">
+                    Básicos & em aprendizado
+                </span>
+            </div>
+
+        </div>
+
+        <!-- GRID COM OS 4 CARDS -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+
+            @for (category of categories; track category.number) {
+
+                <article class="bg-[#13101c] border border-white/10 rounded-md p-6 
+                                flex flex-col justify-between min-h-46.25
+                                hover:border-[#f49ac2]/35 transition-colors duration-200 group">
+
+                    <!-- Topo do Card: Ícone rosa + Número -->
+                    <div class="flex items-center justify-between mb-6">
+
+                        <!-- Ícones dinâmicos conforme a categoria -->
+                        <div class="text-[#f49ac2]">
+
+                            @switch (category.icon) {
+
+                                @case ('code') {
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" 
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="16 18 22 12 16 6"/>
+                                        <polyline points="8 6 2 12 8 18"/>
+                                        <line x1="14.5" y1="4" x2="9.5" y2="20"/>
+                                    </svg>
+                                }
+
+                                @case ('database') {
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" 
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                                        <path d="M3 5V19A9 3 0 0 0 21 19V5"/>
+                                        <path d="M3 12A9 3 0 0 0 21 12"/>
+                                    </svg>
+                                }
+
+                                @case ('globe') {
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" 
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                                        <path d="M2 12h20"/>
+                                    </svg>
+                                }
+
+                                @case ('wrench') {
+                                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" 
+                                        stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                    </svg>
+                                }
+
+                            }
+
+                        </div>
+
+                        <span class="font-code text-xs text-white/35">
+                            {{ category.number }}
+                        </span>
+
+                    </div>
+
+                    <!-- Base do Card: Título + Tags -->
+                    <div>
+                        <h3 class="font-sans font-semibold text-sm md:text-[15px] text-white/95 mb-4">
+                            {{ category.title }}
+                        </h3>
+
+                        <div class="flex flex-wrap gap-2">
+                            @for (skill of category.skills; track skill) {
+                                <app-skill-tag [label]="skill" />
+                            }
+                        </div>
+                    </div>
+
+                </article>
+
+            }
+
+        </div>
+
+        <!-- RODAPÉ -->
+        <div class="mt-10 pt-2 flex flex-wrap items-center justify-between gap-4">
+
+            <div class="flex items-center gap-2.5 text-white/50">
+                <svg class="w-4 h-4 text-[#f49ac2] shrink-0" viewBox="0 0 24 24" fill="none" 
+                    stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+                    <path d="M2 12h20"/>
+                </svg>
+
+                <span class="font-sans text-xs md:text-sm">
+                    Além do código
+                </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span class="font-sans font-semibold text-xs md:text-sm text-white/90">
+                    Inglês
+                </span>
+
+                <span class="font-sans text-[11px] md:text-xs text-white/55 
+                             bg-[#1b1626] border border-white/10 rounded-sm px-3 py-1">
+                    B1 - Intermediário
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- LINHA DIVISÓRIA INFERIOR -->
+    <div class="max-w-6xl mx-auto mt-20 md:mt-24 border-b border-white/10"></div>
+
+</section>
