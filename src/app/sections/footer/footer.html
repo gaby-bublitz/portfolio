@@ -1,1 +1,47 @@
-<p>footer works!</p>
+<footer class="w-full bg-[#0e0c13] text-white py-10 md:py-12 px-6 md:px-12">
+
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+
+        <!-- ESQUERDA: Flor + GFB + Portfólio Java Edition -->
+        <div class="flex items-center gap-3">
+
+            <svg class="w-4 h-4 text-[#f49ac2] shrink-0" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4V2zm1 5v2h2V7H7z"/>
+            </svg>
+
+            <span class="font-code font-bold text-xs sm:text-sm text-white tracking-wider">
+                GFB
+            </span>
+
+            <span class="font-sans text-[10px] sm:text-[11px] tracking-[0.16em] text-white/35 uppercase">
+                PORTFÓLIO JAVA EDITION
+            </span>
+
+        </div>
+
+        <!-- CENTRO: Assinatura criativa -->
+        <p class="font-sans text-[11px] sm:text-xs text-white/45 text-center">
+            Feito com 
+            <span class="text-white/75 font-medium">carinho</span>, 
+            <span class="text-white/75 font-medium">curiosidade</span> e 
+            <span class="text-white/75 font-medium">alguns blocos</span>.
+        </p>
+
+        <!-- DIREITA: Botão Voltar ao Topo -->
+        <button
+            (click)="scrollToTop()"
+            aria-label="Voltar ao topo"
+            class="group p-2 text-white/55 hover:text-[#f49ac2] transition-colors cursor-pointer">
+
+            <svg class="w-4 h-4 group-hover:-translate-y-0.5 transition-transform" 
+                viewBox="0 0 24 24" fill="none" 
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                <path d="m18 15-6-6-6 6"/>
+                <path d="M12 9v10"/>
+            </svg>
+        </button>
+
+    </div>
+
+</footer>
