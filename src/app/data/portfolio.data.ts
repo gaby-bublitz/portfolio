@@ -1,4 +1,4 @@
-import { Project, SkillCategory } from '../models/portfolio.models';
+import { ContactLink, Project, SkillCategory } from '../models/portfolio.models';
 
 export const SKILLS_DATA: SkillCategory[] = [
   {
@@ -63,5 +63,28 @@ export const PROJECTS_DATA: Project[] = [
     inProgress: true,
     icon: 'pickaxe',
     theme: 'green',
+  },
+];
+
+export const CONTACTS_DATA: ContactLink[] = [
+  {
+    label: 'E-mail',
+    icon: 'mail',
+    statusText: 'Em breve',
+  },
+  {
+    label: 'GitHub',
+    icon: 'github',
+    statusText: 'Em breve',
+  },
+  {
+    label: 'LinkedIn',
+    icon: 'linkedin',
+    statusText: 'Em breve',
+  },
+  {
+    label: 'Instagram',
+    icon: 'instagram',
+    statusText: 'Em breve',
   },
 ];

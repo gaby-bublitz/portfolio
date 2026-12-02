@@ -17,3 +17,10 @@ export interface Project {
   theme: 'pink' | 'blue' | 'green';
   link?: string;
 }
+
+export interface ContactLink {
+  label: string;
+  icon: 'mail' | 'github' | 'linkedin' | 'instagram';
+  statusText: string;
+  url?: string;
+}
