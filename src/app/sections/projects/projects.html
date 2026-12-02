@@ -1,1 +1,275 @@
-<p>projects works!</p>
+<section class="relative w-full bg-[#0e0c13] text-white py-12 md:py-20 px-6 md:px-12 overflow-hidden">
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- Cabeçalho da Seção -->
+        <app-section-header
+            number="03"
+            title="Projetos"
+            subtitle="Ideias que estão ganhando forma"
+        />
+
+        <!-- GRID COM OS 3 CARTÕES DE PROJETO -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+            @for (project of projects; track project.number) {
+
+                <article
+                    (click)="openModal(project)"
+                    class="group bg-[#13101c] border border-white/10 hover:border-[#f49ac2]/60
+                           rounded-md overflow-hidden flex flex-col justify-between
+                           transition-all duration-200 cursor-pointer">
+
+                    <!-- TOPO COLORIDO COM GRELHA -->
+                    <div
+                        class="relative h-52 sm:h-56 w-full p-4 flex items-center justify-center overflow-hidden border-b border-white/5"
+                        [class.bg-[#2c192d]]="project.theme === 'pink'"
+                        [class.bg-[#172236]]="project.theme === 'blue'"
+                        [class.bg-[#132a1e]]="project.theme === 'green'"
+                        style="background-image: linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 24px 24px;">
+
+                        <!-- Etiqueta "EM CONSTRUÇÃO" -->
+                        @if (project.inProgress) {
+                            <span class="absolute top-4 left-4 bg-[#120f1a]/90 border border-white/10 
+                                         font-code text-[10px] tracking-wider text-white/85 uppercase 
+                                         px-2.5 py-1.5 rounded-xs">
+                                EM CONSTRUÇÃO
+                            </span>
+                        }
+
+                        <!-- Bloco Central Inclinado com Ícone -->
+                        <div class="relative flex items-center justify-center">
+
+                            <!-- Camada de sombra sólida atrás -->
+                            <div
+                                class="absolute w-16 h-16 translate-x-1.5 translate-y-1.5 -rotate-3"
+                                [class.bg-[#f49ac2]/15]="project.theme === 'pink'"
+                                [class.bg-[#f9a8d0]/15]="project.theme === 'blue'"
+                                [class.bg-[#4ade80]/15]="project.theme === 'green'">
+                            </div>
+
+                            <!-- Quadrado principal com borda -->
+                            <div
+                                class="relative w-16 h-16 flex items-center justify-center border -rotate-6
+                                       group-hover:rotate-0 transition-transform duration-300"
+                                [class.border-[#f49ac2]/70]="project.theme === 'pink'"
+                                [class.text-[#f49ac2]]="project.theme === 'pink'"
+                                [class.bg-[#2c192d]]="project.theme === 'pink'"
+                                [class.border-[#f9a8d0]/70]="project.theme === 'blue'"
+                                [class.text-[#f9a8d0]]="project.theme === 'blue'"
+                                [class.bg-[#172236]]="project.theme === 'blue'"
+                                [class.border-[#4ade80]/70]="project.theme === 'green'"
+                                [class.text-[#4ade80]]="project.theme === 'green'"
+                                [class.bg-[#132a1e]]="project.theme === 'green'">
+
+                                @switch (project.icon) {
+
+                                    @case ('code') {
+                                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" 
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="16 18 22 12 16 6"/>
+                                            <polyline points="8 6 2 12 8 18"/>
+                                            <line x1="14.5" y1="4" x2="9.5" y2="20"/>
+                                        </svg>
+                                    }
+
+                                    @case ('terminal') {
+                                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" 
+                                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                            <polyline points="4 17 10 11 4 5"/>
+                                            <line x1="12" y1="19" x2="20" y2="19"/>
+                                        </svg>
+                                    }
+
+                                    @case ('pickaxe') {
+                                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" 
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M5 19 16 8"/>
+                                            <path d="M9 5c4-1 8 1 10 5"/>
+                                            <path d="m14 6 4 4"/>
+                                        </svg>
+                                    }
+
+                                }
+
+                            </div>
+
+                            <!-- 3 pontinhos pixelados decorativos ao redor -->
+                            <span
+                                class="absolute -top-4 -right-5 w-1.5 h-1.5"
+                                [class.bg-[#f49ac2]]="project.theme === 'pink' || project.theme === 'blue'"
+                                [class.bg-[#4ade80]]="project.theme === 'green'">
+                            </span>
+                            <span
+                                class="absolute -bottom-3 -left-6 w-1.5 h-1.5"
+                                [class.bg-[#f49ac2]]="project.theme === 'pink' || project.theme === 'blue'"
+                                [class.bg-[#4ade80]]="project.theme === 'green'">
+                            </span>
+                            <span
+                                class="absolute -bottom-4 -right-7 w-1.5 h-1.5"
+                                [class.bg-[#f49ac2]]="project.theme === 'pink' || project.theme === 'blue'"
+                                [class.bg-[#4ade80]]="project.theme === 'green'">
+                            </span>
+
+                        </div>
+
+                        <!-- Número no canto inferior direito do topo -->
+                        <span
+                            class="absolute bottom-3 right-4 font-code text-xs opacity-55"
+                            [class.text-[#f49ac2]]="project.theme === 'pink'"
+                            [class.text-[#f9a8d0]]="project.theme === 'blue'"
+                            [class.text-[#4ade80]]="project.theme === 'green'">
+                            {{ project.number }}
+                        </span>
+
+                    </div>
+
+                    <!-- CORPO INFERIOR DO CARTÃO -->
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+
+                        <div>
+                            <span class="block font-sans text-[10px] font-semibold tracking-[0.14em] text-[#f49ac2]/85 uppercase mb-2">
+                                {{ project.category }}
+                            </span>
+
+                            <h3 class="font-sans font-bold text-base md:text-lg text-white mb-2.5">
+                                {{ project.title }}
+                            </h3>
+
+                            <p class="font-sans text-xs md:text-[13px] text-white/55 leading-relaxed mb-6">
+                                {{ project.description }}
+                            </p>
+                        </div>
+
+                        <div>
+                            <!-- Tags -->
+                            <div class="flex flex-wrap gap-2 mb-6">
+                                @for (tag of project.tags; track tag) {
+                                    <app-skill-tag [label]="tag" />
+                                }
+                            </div>
+
+                            <!-- Rodapé "Ver mais ↗" -->
+                            <div class="pt-4 border-t border-white/10 flex items-center justify-between">
+
+                                <span class="font-sans text-xs font-medium text-white/85 group-hover:text-[#f49ac2] transition-colors">
+                                    Ver mais
+                                </span>
+
+                                <svg class="w-4 h-4 text-white/75 group-hover:text-[#f49ac2] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" 
+                                    viewBox="0 0 24 24" fill="none" 
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                                    <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+                                </svg>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                </article>
+
+            }
+
+        </div>
+
+    </div>
+
+    <!-- LINHA DIVISÓRIA INFERIOR -->
+    <div class="max-w-6xl mx-auto mt-20 md:mt-24 border-b border-white/10"></div>
+
+    <!-- MODAL DE DETALHES DO PROJETO -->
+    @if (selectedProject) {
+
+        <div
+            (click)="closeModal()"
+            class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+
+            <!-- Caixa do Modal (stopPropagation impede fechar ao clicar dentro) -->
+            <div
+                (click)="$event.stopPropagation()"
+                class="relative w-full max-w-lg bg-[#13101c] border border-white/15 rounded-lg p-6 sm:p-8 shadow-2xl">
+
+                <!-- Botão Fechar (X) -->
+                <button
+                    (click)="closeModal()"
+                    aria-label="Fechar janela"
+                    class="absolute top-5 right-5 text-white/45 hover:text-white transition-colors cursor-pointer p-1">
+
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" 
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+                    </svg>
+                </button>
+
+                <!-- Título e Subtítulo do Modal -->
+                <h3 class="font-sans font-bold text-lg sm:text-xl text-white pr-8 mb-1">
+                    {{ selectedProject.title }}
+                </h3>
+
+                <p class="font-sans text-xs text-white/45 mb-6">
+                    Em construção · Novos projetos em breve
+                </p>
+
+                <!-- Quadrado Grande com Ícone -->
+                <div
+                    class="w-20 h-20 rounded-sm flex items-center justify-center mb-6"
+                    [class.bg-[#2c192d]]="selectedProject.theme === 'pink'"
+                    [class.text-[#f49ac2]]="selectedProject.theme === 'pink'"
+                    [class.bg-[#172236]]="selectedProject.theme === 'blue'"
+                    [class.text-[#f9a8d0]]="selectedProject.theme === 'blue'"
+                    [class.bg-[#132a1e]]="selectedProject.theme === 'green'"
+                    [class.text-[#4ade80]]="selectedProject.theme === 'green'">
+
+                    @switch (selectedProject.icon) {
+
+                        @case ('code') {
+                            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" 
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="16 18 22 12 16 6"/>
+                                <polyline points="8 6 2 12 8 18"/>
+                                <line x1="14.5" y1="4" x2="9.5" y2="20"/>
+                            </svg>
+                        }
+
+                        @case ('terminal') {
+                            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" 
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="4 17 10 11 4 5"/>
+                                <line x1="12" y1="19" x2="20" y2="19"/>
+                            </svg>
+                        }
+
+                        @case ('pickaxe') {
+                            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" 
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 19 16 8"/>
+                                <path d="M9 5c4-1 8 1 10 5"/>
+                                <path d="m14 6 4 4"/>
+                            </svg>
+                        }
+
+                    }
+
+                </div>
+
+                <!-- Descrição Completa -->
+                <p class="font-sans text-xs sm:text-sm text-white/60 leading-relaxed mb-6">
+                    {{ selectedProject.modalDescription }}
+                </p>
+
+                <!-- Tags -->
+                <div class="flex flex-wrap gap-2">
+                    @for (tag of selectedProject.tags; track tag) {
+                        <app-skill-tag [label]="tag" />
+                    }
+                </div>
+
+            </div>
+
+        </div>
+
+    }
+
+</section>
