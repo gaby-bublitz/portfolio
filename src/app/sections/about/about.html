@@ -1,1 +1,133 @@
-<p>about works!</p>
+<section class="relative w-full bg-[#0e0c13] text-white py-12 md:py-20 px-6 md:px-12 overflow-hidden">
+
+    <div class="max-w-6xl mx-auto">
+
+        <!-- CABEÇALHO -->
+        <app-section-header
+            number="01"
+            title="Sobre mim"
+            subtitle="Cada história começa com um bloco"
+        />
+
+        <!-- LIVRO ABERTO -->
+        <div class="max-w-4xl mx-auto my-4 md:my-8">
+
+            <div class="relative md:rotate-[-0.8deg] transition-transform duration-300">
+
+                <!-- Base inferior da capa dura (efeito de espessura do livro) -->
+                <div class="absolute inset-0 translate-y-2.5 bg-[#633c3cb1] rounded-sm shadow-2xl"></div>
+
+                <!-- Capa externa do livro -->
+                <div class="relative bg-[#8f5e5e] p-2 sm:p-2.5 md:p-3 rounded-sm border border-[#a36f6f]/40">
+
+                    <!-- Miolo com as 2 páginas -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 bg-[#f5ebd9] text-[#3a2e28] rounded-xs overflow-hidden shadow-inner">
+
+                        <!-- PÁGINA ESQUERDA (01) -->
+                        <div class="relative p-7 sm:p-10 md:p-12 flex flex-col justify-between min-h-85 md:min-h-102.5
+                                    border-b md:border-b-0 md:border-r border-[#d6c5ad]/60"
+                             style="background: linear-gradient(90deg, #f5ebd9 86%, #e6d7be 100%);">
+
+                            <div>
+                                <!-- Etiqueta Capítulo I --> 
+                                <div class="flex items-center gap-2 text-[#8c7365] mb-4">
+
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" 
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+
+                                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                                    </svg>
+
+                                    <span class="font-code text-[11px] tracking-widest uppercase">
+                                        CAPÍTULO I
+                                    </span>
+
+                                </div>
+
+                                <!-- Título da Página 1 -->
+                                <h3 class="font-code font-bold text-lg sm:text-xl text-[#2b211c] mb-6">
+                                    Onde tudo começou
+                                </h3>
+
+                                <!-- Parágrafos -->
+                                <div class="space-y-4 font-sans text-xs sm:text-sm text-[#574940] leading-relaxed">
+                                    <p>
+                                        Meu interesse na área surgiu desde quando eu era mais 
+                                        nova, onde já tinha contato com videogames e jogos de 
+                                        lógica de programação.
+                                    </p>
+
+                                    <p>
+                                        Essa paixão continuou dentro de mim e, após alguns 
+                                        anos, realizei um curso de 
+                                        <strong class="font-semibold text-[#2b211c]">Lógica de Programação</strong> e 
+                                        outro de <strong class="font-semibold text-[#2b211c]">FullStack</strong>.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Número da página 01 -->
+                            <div class="pt-8">
+                                <span class="font-code text-[11px] text-[#9c8475]">
+                                    01
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- PÁGINA DIREITA (02) -->
+                        <div class="relative p-7 sm:p-10 md:p-12 flex flex-col justify-between min-h-85 md:min-h-102.5"
+                             style="background: linear-gradient(270deg, #f5ebd9 88%, #ebe0cc 100%);">
+
+                            <div>
+                                <!-- Etiqueta Próximo Capítulo -->
+                                <div class="flex items-center gap-2 text-[#8c7365] mb-4">
+                                    <span class="font-code text-[11px] tracking-widest uppercase">
+                                        O PRÓXIMO CAPÍTULO
+                                    </span>
+                                </div>
+
+                                <!-- Título da Página 2 -->
+                                <h3 class="font-code font-bold text-lg sm:text-xl text-[#2b211c] mb-6">
+                                    Um mundo para explorar
+                                </h3>
+
+                                <!-- Parágrafos -->
+                                <div class="space-y-4 font-sans text-xs sm:text-sm text-[#574940] leading-relaxed">
+                                    <p>
+                                        Atualmente, estou desenvolvendo habilidades em 
+                                        <strong class="font-semibold text-[#2b211c]">Java</strong>, 
+                                        linguagem com a qual mais me identifiquei, junto de 
+                                        <strong class="font-semibold text-[#2b211c]">Angular</strong>.
+                                    </p>
+
+                                    <p>
+                                        Para o futuro, busco estudar mais sobre 
+                                        <strong class="font-semibold text-[#2b211c]">Cibersegurança e I.A.</strong> e me aprofundar cada vez mais 
+                                        em uma linguagem, como o Java.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- Rodapé da página 02 + Florzinha pixelada -->
+                            <div class="pt-8 flex items-center justify-between">
+                                <span class="font-code text-[11px] text-[#9c8475]">
+                                    02
+                                </span>
+
+                                <svg class="w-4 h-4 text-[#f49ac2]" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M6 2h4v4h4v4h-4v4H6v-4H2V6h4V2zm1 5v2h2V7H7z"/>
+                                </svg>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LINHA DIVISÓRIA INFERIOR -->
+    <div class="max-w-6xl mx-auto mt-20 md:mt-24 border-b border-white/10"></div>
+</section>
